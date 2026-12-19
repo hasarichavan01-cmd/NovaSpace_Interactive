@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8fc">
+  <meta name="description" content="An accessible, responsive workspace to organise tasks and track daily progress.">
+  <title>NovaSpace | Accessible Workspace</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="NovaSpace home">
+      <span class="brand-symbol" aria-hidden="true">✦</span>
+      <span>NovaSpace</span>
+    </a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="#overview">Overview</a>
+      <a href="#tasks">Tasks</a>
+      <a href="#about">About</a>
+    </nav>
+    <button class="theme-button" id="themeToggle" type="button" aria-pressed="false">
+      <span aria-hidden="true">◐</span> <span class="theme-label">Dark mode</span>
+    </button>
+  </header>
+
+  <main id="main">
+    <section class="intro" id="home" aria-labelledby="page-title">
+      <p class="eyebrow">A CLEARER WAY TO PLAN</p>
+      <h1 id="page-title">Make space for <span>what matters.</span></h1>
+      <p class="intro-copy">A simple, calm workspace to organise your tasks and celebrate progress.</p>
+      <a class="button-link" href="#tasks">View my tasks <span aria-hidden="true">→</span></a>
+    </section>
+
+    <section class="overview-section" id="overview" aria-labelledby="overview-title">
+      <div class="section-heading">
+        <div><p class="eyebrow">YOUR WORKSPACE</p><h2 id="overview-title">Today at a glance</h2></div>
+        <p class="date-label" id="dateLabel"></p>
+      </div>
+      <div class="stats" aria-label="Task summary">
+        <article class="stat-card"><p>Total tasks</p><strong id="totalTasks">0</strong></article>
+        <article class="stat-card"><p>Completed</p><strong id="completedTasks">0</strong></article>
+        <article class="stat-card"><p>Still to do</p><strong id="pendingTasks">0</strong></article>
+        <article class="stat-card"><p>Progress</p><strong><span id="progressValue">0</span><span class="percent">%</span></strong></article>
+      </div>
+    </section>
+
+    <section class="tasks-section" id="tasks" aria-labelledby="tasks-title">
+      <div class="section-heading">
+        <div><p class="eyebrow">ONE STEP AT A TIME</p><h2 id="tasks-title">Your task list</h2></div>
+      </div>
+      <div class="task-layout">
+        <form class="task-form" id="taskForm">
+          <h3>Add a task</h3>
+          <label for="taskInput">Task name</label>
+          <input id="taskInput" name="task" type="text" maxlength="70" required
+                 aria-describedby="formHelp formError" placeholder="e.g. Review project notes">
+          <p class="field-help" id="formHelp">Use a short, clear description.</p>
+          <p class="field-error" id="formError" role="alert"></p>
+          <label for="priorityInput">Priority</label>
+          <select id="priorityInput" name="priority">
+            <option value="Normal">Normal</option>
+            <option value="High">High</option>
+            <option value="Low">Low</option>
+          </select>
+          <button class="primary-button" type="submit">Add task</button>
+        </form>
+
+        <div class="task-board">
+          <div class="task-tools">
+            <label class="search-label" for="taskSearch">Search tasks</label>
+            <input id="taskSearch" type="search" placeholder="Type to search..." autocomplete="off">
+            <div class="filters" role="group" aria-label="Filter task list">
+              <button type="button" class="filter active" data-filter="all" aria-pressed="true">All</button>
+              <button type="button" class="filter" data-filter="active" aria-pressed="false">Active</button>
+              <button type="button" class="filter" data-filter="completed" aria-pressed="false">Completed</button>
+            </div>
+          </div>
+          <ul class="task-list" id="taskList" aria-label="Tasks"></ul>
+          <p class="empty-state" id="emptyState">No tasks match your search. Add a task to get started.</p>
+          <p class="sr-only" id="taskAnnouncement" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="about-section" id="about" aria-labelledby="about-title">
+      <p class="eyebrow">BUILT FOR EVERYONE</p>
+      <h2 id="about-title">Simple by design.</h2>
+      <p>NovaSpace uses clear structure, readable text, keyboard-friendly controls and a responsive layout to make everyday planning easier.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© <span id="year"></span> NovaSpace</p>
+    <p>Designed for focus and accessibility.</p>
+  </footer>
+</body>
+</html>
